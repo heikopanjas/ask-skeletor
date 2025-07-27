@@ -31,7 +31,7 @@ struct ChatStreamCompletionResponse: Codable {
     var currentQuestion: String = ""
 
     static private let systemMessage =
-    "You're a helpful assistant named ChatGPT. Provide clear and thorough answers but be concise. Let's work this out in a step by step way to be sure we have the right answer."
+    "You're a helpful assistant named LeChat. Provide clear and thorough answers but be concise. Let's work this out in a step by step way to be sure we have the right answer."
     private var openAIService = OpenAIService()
 
     func sendMessage() {
