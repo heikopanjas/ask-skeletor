@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum ChatColors: Hashable {
+enum Colors: Hashable {
     case greyBlue
     case taupe
     case warmGrey

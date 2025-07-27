@@ -8,27 +8,26 @@
 
 /* Begin PBXBuildFile section */
 		4249B10F2BF67F3600E9543A /* ChatGPTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B10E2BF67F3600E9543A /* ChatGPTApp.swift */; };
-		4249B1112BF67F3600E9543A /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B1102BF67F3600E9543A /* ChatView.swift */; };
+		4249B1112BF67F3600E9543A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B1102BF67F3600E9543A /* ContentView.swift */; };
 		4249B1132BF67F3600E9543A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4249B1122BF67F3600E9543A /* Assets.xcassets */; };
 		4249B1162BF67F3600E9543A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4249B1152BF67F3600E9543A /* Preview Assets.xcassets */; };
-		4249B1202BF6807800E9543A /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B11D2BF6807800E9543A /* ChatViewModel.swift */; };
+		4249B1202BF6807800E9543A /* ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B11D2BF6807800E9543A /* ViewModel.swift */; };
 		4249B1212BF6807800E9543A /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B11E2BF6807800E9543A /* Constants.swift */; };
 		4249B1222BF6807800E9543A /* OpenAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B11F2BF6807800E9543A /* OpenAIService.swift */; };
-		4249B1252BF680C300E9543A /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 4249B1242BF680C300E9543A /* Alamofire */; };
-		425C9CB12CF4991500249B12 /* ChatColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425C9CB02CF4991500249B12 /* ChatColors.swift */; };
+		425C9CB12CF4991500249B12 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425C9CB02CF4991500249B12 /* Colors.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		4249B10B2BF67F3500E9543A /* ChatGPT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChatGPT.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4249B10E2BF67F3600E9543A /* ChatGPTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatGPTApp.swift; sourceTree = "<group>"; };
-		4249B1102BF67F3600E9543A /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		4249B1102BF67F3600E9543A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		4249B1122BF67F3600E9543A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4249B1152BF67F3600E9543A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		4249B1172BF67F3600E9543A /* ChatGPT.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ChatGPT.entitlements; sourceTree = "<group>"; };
-		4249B11D2BF6807800E9543A /* ChatViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
+		4249B11D2BF6807800E9543A /* ViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewModel.swift; sourceTree = "<group>"; };
 		4249B11E2BF6807800E9543A /* Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		4249B11F2BF6807800E9543A /* OpenAIService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpenAIService.swift; sourceTree = "<group>"; };
-		425C9CB02CF4991500249B12 /* ChatColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatColors.swift; sourceTree = "<group>"; };
+		425C9CB02CF4991500249B12 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -36,7 +35,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4249B1252BF680C300E9543A /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,9 +63,9 @@
 				4249B11E2BF6807800E9543A /* Constants.swift */,
 				4249B11F2BF6807800E9543A /* OpenAIService.swift */,
 				4249B10E2BF67F3600E9543A /* ChatGPTApp.swift */,
-				425C9CB02CF4991500249B12 /* ChatColors.swift */,
-				4249B1102BF67F3600E9543A /* ChatView.swift */,
-				4249B11D2BF6807800E9543A /* ChatViewModel.swift */,
+				425C9CB02CF4991500249B12 /* Colors.swift */,
+				4249B1102BF67F3600E9543A /* ContentView.swift */,
+				4249B11D2BF6807800E9543A /* ViewModel.swift */,
 				4249B1122BF67F3600E9543A /* Assets.xcassets */,
 				4249B1172BF67F3600E9543A /* ChatGPT.entitlements */,
 				4249B1142BF67F3600E9543A /* Preview Content */,
@@ -100,7 +98,6 @@
 			);
 			name = ChatGPT;
 			packageProductDependencies = (
-				4249B1242BF680C300E9543A /* Alamofire */,
 			);
 			productName = ChatGPT;
 			productReference = 4249B10B2BF67F3500E9543A /* ChatGPT.app */;
@@ -131,7 +128,6 @@
 			);
 			mainGroup = 4249B1022BF67F3500E9543A;
 			packageReferences = (
-				4249B1232BF680C300E9543A /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			productRefGroup = 4249B10C2BF67F3500E9543A /* Products */;
 			projectDirPath = "";
@@ -159,9 +155,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4249B1112BF67F3600E9543A /* ChatView.swift in Sources */,
-				425C9CB12CF4991500249B12 /* ChatColors.swift in Sources */,
-				4249B1202BF6807800E9543A /* ChatViewModel.swift in Sources */,
+				4249B1112BF67F3600E9543A /* ContentView.swift in Sources */,
+				425C9CB12CF4991500249B12 /* Colors.swift in Sources */,
+				4249B1202BF6807800E9543A /* ViewModel.swift in Sources */,
 				4249B1222BF6807800E9543A /* OpenAIService.swift in Sources */,
 				4249B10F2BF67F3600E9543A /* ChatGPTApp.swift in Sources */,
 				4249B1212BF6807800E9543A /* Constants.swift in Sources */,
@@ -369,25 +365,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		4249B1232BF680C300E9543A /* XCRemoteSwiftPackageReference "Alamofire" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.9.1;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		4249B1242BF680C300E9543A /* Alamofire */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 4249B1232BF680C300E9543A /* XCRemoteSwiftPackageReference "Alamofire" */;
-			productName = Alamofire;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4249B1032BF67F3500E9543A /* Project object */;
 }

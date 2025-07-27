@@ -7,8 +7,8 @@ struct SendButtonStyle: ButtonStyle {
             .frame(height: 33)
             .font(Font.custom("Helvetica", size: 16))
             .foregroundColor(.white)
-            .background(ChatColors.greyBlue.color)
-            .foregroundStyle(ChatColors.taupe.color)
+            .background(Colors.greyBlue.color)
+            .foregroundStyle(Colors.taupe.color)
             .clipShape(Capsule())
             .scaleEffect(configuration.isPressed ? 1.25 : 1)
             .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
@@ -28,8 +28,8 @@ struct CopyButtonStyle: ButtonStyle {
     }
 }
 
-struct ChatView: View {
-    @State var viewModel = ChatViewModel()
+struct ContentView: View {
+    @State var viewModel = ViewModel()
 
     var body: some View {
         VStack {
@@ -100,6 +100,6 @@ struct ChatView: View {
             Spacer()
         }
         .padding()
-        .background(ChatColors.greyBlue.color)
+        .background(Colors.greyBlue.color)
     }
 }

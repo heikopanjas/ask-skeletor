@@ -4,7 +4,7 @@ import SwiftUI
 struct ChatGPTApp: App {
     var body: some Scene {
         WindowGroup {
-            ChatView()
+            ContentView()
         }
     }
 }
