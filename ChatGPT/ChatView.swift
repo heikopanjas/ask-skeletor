@@ -1,4 +1,3 @@
-import MarkdownUI
 import SwiftUI
 
 struct SendButtonStyle: ButtonStyle {
@@ -37,25 +36,7 @@ struct ChatView: View {
             ScrollView {
                 ForEach(viewModel.messages.filter({ $0.role != .system }), id: \.id) { message in
                     HStack {
-                        Markdown(message.content)
-                            .markdownTextStyle(\.text) {
-                                ForegroundColor((message.role == .user) ? .white : .black.opacity(0.67))
-                            }
-                            .markdownTextStyle(\.code) {
-                                FontFamilyVariant(.monospaced)
-                                FontSize(.em(1.0))
-                                ForegroundColor(.black)
-                            }
-                            .markdownBlockStyle(\.codeBlock) { configuration in
-                                configuration.label
-                                    .markdownTextStyle {
-                                        FontFamilyVariant(.monospaced)
-                                        FontSize(.em(1.0))
-                                    }
-                                    .padding()
-                                    .background(Color.white)
-                                    .cornerRadius(16)
-                            }
+                        Text(message.content)
                             .font(Font.custom("Helvetica", size: 16))
                             .padding()
                             .foregroundColor((message.role == .user) ? .white : .black)
