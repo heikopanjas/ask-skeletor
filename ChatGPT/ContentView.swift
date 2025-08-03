@@ -1,27 +1,29 @@
 import SwiftUI
 
+struct HyperlegibleStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.custom("Atkinson Hyperlegible Next", size: 14))
+            .tracking(1.2)
+            .lineSpacing(5)
+    }
+}
+
+extension View {
+    func hyperlegible() -> some View {
+        self.modifier(HyperlegibleStyle())
+    }
+}
+
 struct SendButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding()
             .frame(height: 33)
-            .font(Font.custom("Helvetica", size: 16))
+            .hyperlegible()
             .foregroundColor(.white)
             .background(Colors.greyBlue.color)
             .foregroundStyle(Colors.taupe.color)
-            .clipShape(Capsule())
-            .scaleEffect(configuration.isPressed ? 1.25 : 1)
-            .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
-    }
-}
-
-struct CopyButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .padding()
-            .frame(height: 22)
-            .background(.blue.opacity(0.33))
-            .foregroundStyle(.white)
             .clipShape(Capsule())
             .scaleEffect(configuration.isPressed ? 1.25 : 1)
             .animation(.easeOut(duration: 0.2), value: configuration.isPressed)
@@ -37,7 +39,7 @@ struct ContentView: View {
                 ForEach(viewModel.messages.filter({ $0.role != .system }), id: \.id) { message in
                     HStack {
                         Text(message.content)
-                            .font(Font.custom("Helvetica", size: 16))
+                            .hyperlegible()
                             .padding()
                             .foregroundColor((message.role == .user) ? .white : .black)
                             .background(message.role == .user ? .blue.opacity(0.33) : .white.opacity(0.67))
@@ -49,11 +51,11 @@ struct ContentView: View {
                 Spacer()
                 ZStack(alignment: .topLeading) {
                     TextEditor(text: $viewModel.currentQuestion)
-                        .font(Font.custom("Helvetica", size: 16))
+                        .hyperlegible()
                         .foregroundColor(.black)
                         .opacity(0.67)
                         .background(
-                            RoundedRectangle(cornerRadius: 13)
+                            RoundedRectangle(cornerRadius: 16)
                                 .fill(Color.white)
                         )
                         .padding(.horizontal, 4)
@@ -70,11 +72,11 @@ struct ContentView: View {
                         })
                     if viewModel.currentQuestion.isEmpty {
                         Text("Say something...")
-                            .font(Font.custom("Helvetica", size: 16))
+                            .hyperlegible()
                             .foregroundColor(.gray)
                             .opacity(0.67)
                             .background(
-                                RoundedRectangle(cornerRadius: 13)
+                                RoundedRectangle(cornerRadius: 16)
                                     .fill(Color.white)
                             )
                             .padding(.horizontal, 4)
@@ -94,7 +96,7 @@ struct ContentView: View {
             }
             .frame(height: 67)
             .background(
-                RoundedRectangle(cornerRadius: 13)
+                RoundedRectangle(cornerRadius: 16)
                     .fill(Color.white)
             )
             Spacer()
