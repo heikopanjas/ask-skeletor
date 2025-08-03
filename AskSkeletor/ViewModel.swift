@@ -45,7 +45,7 @@ struct ChatMessage: Codable {
     private func loadAvailableModels() async {
         if let fetchedModels = await openAIService.fetchModels() {
             await MainActor.run {
-                self.models = fetchedModels.map { $0.id }
+                self.models = fetchedModels
                 // Set default model to first available model if current model is not in the list
                 if !self.models.contains(self.currentModel) && !self.models.isEmpty {
                     self.currentModel = self.models.first!

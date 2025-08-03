@@ -1,7 +1,7 @@
 import Foundation
 
 class OpenAIService {
-    private let endpointUrl = "https://api.openai.com/v1/chat/completions"
+    private let completionsEndpointUrl = "https://api.openai.com/v1/chat/completions"
     private let modelsEndpointUrl = "https://api.openai.com/v1/models"
 
     struct Message: Codable {
@@ -35,29 +35,7 @@ class OpenAIService {
         let data: [Model]
     }
 
-    func sendMessage(messages: [ChatMessage], model: String) async -> Response? {
-        let openAIMessages = messages.map({ Message(role: $0.role, content: $0.content) })
-        let body = Body(model: model, messages: openAIMessages, stream: false)
-
-        guard let url = URL(string: endpointUrl) else { return nil }
-
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("Bearer \(Constants.apiKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-
-        do {
-            request.httpBody = try JSONEncoder().encode(body)
-            let (data, _) = try await URLSession.shared.data(for: request)
-            return try JSONDecoder().decode(Response.self, from: data)
-        }
-        catch {
-            print("Error: \(error)")
-            return nil
-        }
-    }
-
-    func fetchModels() async -> [Model]? {
+    func fetchModels() async -> [String]? {
         guard let url = URL(string: modelsEndpointUrl) else { return nil }
 
         var request = URLRequest(url: url)
@@ -68,7 +46,7 @@ class OpenAIService {
         do {
             let (data, _) = try await URLSession.shared.data(for: request)
             let response = try JSONDecoder().decode(ModelsResponse.self, from: data)
-            return response.data
+            return response.data.map { $0.id }
         }
         catch {
             print("Error fetching models: \(error)")
@@ -82,7 +60,7 @@ class OpenAIService {
                 let openAIMessages = messages.map({ Message(role: $0.role, content: $0.content) })
                 let body = Body(model: model, messages: openAIMessages, stream: true)
 
-                guard let url = URL(string: endpointUrl) else {
+                guard let url = URL(string: completionsEndpointUrl) else {
                     continuation.finish(throwing: URLError(.badURL))
                     return
                 }
