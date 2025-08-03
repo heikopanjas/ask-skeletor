@@ -15,6 +15,7 @@
 		4249B1212BF6807800E9543A /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B11E2BF6807800E9543A /* Constants.swift */; };
 		4249B1222BF6807800E9543A /* OpenAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B11F2BF6807800E9543A /* OpenAIService.swift */; };
 		425C9CB12CF4991500249B12 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425C9CB02CF4991500249B12 /* Colors.swift */; };
+		42FF9C9E2E36DA25008962FF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42FF9C9D2E36DA24008962FF /* SettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +29,7 @@
 		4249B11E2BF6807800E9543A /* Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		4249B11F2BF6807800E9543A /* OpenAIService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpenAIService.swift; sourceTree = "<group>"; };
 		425C9CB02CF4991500249B12 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		42FF9C9D2E36DA24008962FF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -69,6 +71,7 @@
 				4249B1122BF67F3600E9543A /* Assets.xcassets */,
 				4249B1172BF67F3600E9543A /* ChatGPT.entitlements */,
 				4249B1142BF67F3600E9543A /* Preview Content */,
+				42FF9C9D2E36DA24008962FF /* SettingsView.swift */,
 			);
 			path = ChatGPT;
 			sourceTree = "<group>";
@@ -155,6 +158,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				42FF9C9E2E36DA25008962FF /* SettingsView.swift in Sources */,
 				4249B1112BF67F3600E9543A /* ContentView.swift in Sources */,
 				425C9CB12CF4991500249B12 /* Colors.swift in Sources */,
 				4249B1202BF6807800E9543A /* ViewModel.swift in Sources */,

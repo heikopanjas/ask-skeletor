@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 enum ChatRole: String, Codable {
     case system
@@ -13,26 +13,43 @@ struct ChatMessage: Codable {
     let creationDate: Date
 }
 
-struct ChatStreamContent: Codable {
-    let content: String
-}
-
-struct ChatStreamChoice: Codable {
-    let delta: ChatStreamContent
-}
-
-struct ChatStreamCompletionResponse: Codable {
-    let id: String
-    let choices: [ChatStreamChoice]
-}
-
 @Observable class ViewModel {
     var messages: [ChatMessage] = [ChatMessage(id: UUID().uuidString, role: .system, content: systemMessage, creationDate: Date())]
     var currentQuestion: String = ""
 
+    struct StreamContent: Codable {
+        let content: String
+    }
+
+    struct StreamChoice: Codable {
+        let delta: StreamContent
+    }
+
+    struct StreamCompletionResponse: Codable {
+        let id: String
+        let choices: [StreamChoice]
+    }
+
     static private let systemMessage =
-    "You're a helpful assistant named LeChat. Provide clear and thorough answers but be concise. Let's work this out in a step by step way to be sure we have the right answer."
+        "You're a helpful assistant named Skeletor. Provide clear and thorough answers but be concise. Let's work this out in a step by step way to be sure we have the right answer."
     private var openAIService = OpenAIService()
+
+//    init() {
+//        let fontManager = NSFontManager.shared
+//        let families = fontManager.availableFontFamilies.sorted()
+//
+//        for family in families {
+//            if family.contains("Atkinson") {
+//                print("Family: \(family)")
+//                let members = fontManager.availableMembers(ofFontFamily: family) ?? []
+//                for member in members {
+//                    if let fontName = member[0] as? String {
+//                        print(" - \(fontName)")
+//                    }
+//                }
+//            }
+//        }
+//    }
 
     func sendMessage() {
         guard currentQuestion.isEmpty == false else {
@@ -67,18 +84,19 @@ struct ChatStreamCompletionResponse: Codable {
                         }
                     }
                 }
-            } catch {
+            }
+            catch {
                 print("Stream error: \(error)")
             }
         }
     }
 
-    private static func parseStreamData(_ data: String) -> [ChatStreamCompletionResponse] {
+    private static func parseStreamData(_ data: String) -> [StreamCompletionResponse] {
         let responseStrings = data.split(separator: "data:").map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) }).filter({ !$0.isEmpty })
         let jsonDecoder = JSONDecoder()
         return responseStrings.compactMap { jsonString in
             guard let jsonData = jsonString.data(using: .utf8),
-                  let streamResponse = try? jsonDecoder.decode(ChatStreamCompletionResponse.self, from: jsonData)
+                let streamResponse = try? jsonDecoder.decode(StreamCompletionResponse.self, from: jsonData)
             else {
                 return nil
             }
