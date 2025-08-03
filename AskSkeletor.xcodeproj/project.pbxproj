@@ -8,6 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		42157D402E3FAAE800C7FD57 /* AskSkeletorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42157D3E2E3FAAE800C7FD57 /* AskSkeletorApp.swift */; };
+		422808502E400D5900CACE44 /* MistralService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4228084F2E400D5900CACE44 /* MistralService.swift */; };
+		422808522E400D6D00CACE44 /* AnthropicService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422808512E400D6D00CACE44 /* AnthropicService.swift */; };
+		422808542E400E1400CACE44 /* ChatServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422808532E400E1400CACE44 /* ChatServiceProtocol.swift */; };
 		4249B1112BF67F3600E9543A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B1102BF67F3600E9543A /* ContentView.swift */; };
 		4249B1132BF67F3600E9543A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4249B1122BF67F3600E9543A /* Assets.xcassets */; };
 		4249B1162BF67F3600E9543A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4249B1152BF67F3600E9543A /* Preview Assets.xcassets */; };
@@ -21,6 +24,9 @@
 /* Begin PBXFileReference section */
 		42157D3E2E3FAAE800C7FD57 /* AskSkeletorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskSkeletorApp.swift; sourceTree = "<group>"; };
 		42157D3F2E3FAAE800C7FD57 /* AskSkeletor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AskSkeletor.entitlements; sourceTree = "<group>"; };
+		4228084F2E400D5900CACE44 /* MistralService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MistralService.swift; sourceTree = "<group>"; };
+		422808512E400D6D00CACE44 /* AnthropicService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnthropicService.swift; sourceTree = "<group>"; };
+		422808532E400E1400CACE44 /* ChatServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatServiceProtocol.swift; sourceTree = "<group>"; };
 		4249B10B2BF67F3500E9543A /* AskSkeletor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AskSkeletor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4249B1102BF67F3600E9543A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		4249B1122BF67F3600E9543A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -62,16 +68,19 @@
 		4249B10D2BF67F3500E9543A /* AskSkeletor */ = {
 			isa = PBXGroup;
 			children = (
+				422808512E400D6D00CACE44 /* AnthropicService.swift */,
 				42157D3E2E3FAAE800C7FD57 /* AskSkeletorApp.swift */,
 				42157D3F2E3FAAE800C7FD57 /* AskSkeletor.entitlements */,
 				4249B11E2BF6807800E9543A /* Constants.swift */,
 				4249B11F2BF6807800E9543A /* OpenAIService.swift */,
 				425C9CB02CF4991500249B12 /* Colors.swift */,
 				4249B1102BF67F3600E9543A /* ContentView.swift */,
+				4228084F2E400D5900CACE44 /* MistralService.swift */,
 				42FF9C9D2E36DA24008962FF /* SettingsView.swift */,
 				4249B11D2BF6807800E9543A /* ViewModel.swift */,
 				4249B1122BF67F3600E9543A /* Assets.xcassets */,
 				4249B1142BF67F3600E9543A /* Preview Content */,
+				422808532E400E1400CACE44 /* ChatServiceProtocol.swift */,
 			);
 			path = AskSkeletor;
 			sourceTree = "<group>";
@@ -158,10 +167,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				422808522E400D6D00CACE44 /* AnthropicService.swift in Sources */,
 				42157D402E3FAAE800C7FD57 /* AskSkeletorApp.swift in Sources */,
 				42FF9C9E2E36DA25008962FF /* SettingsView.swift in Sources */,
 				4249B1112BF67F3600E9543A /* ContentView.swift in Sources */,
 				425C9CB12CF4991500249B12 /* Colors.swift in Sources */,
+				422808542E400E1400CACE44 /* ChatServiceProtocol.swift in Sources */,
+				422808502E400D5900CACE44 /* MistralService.swift in Sources */,
 				4249B1202BF6807800E9543A /* ViewModel.swift in Sources */,
 				4249B1222BF6807800E9543A /* OpenAIService.swift in Sources */,
 				4249B1212BF6807800E9543A /* Constants.swift in Sources */,

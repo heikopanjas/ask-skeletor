@@ -1,7 +1,7 @@
 import Foundation
 
-class OpenAIService {
-    private let completionsEndpointUrl = "https://api.openai.com/v1/chat/completions"
+class OpenAIService: ChatServiceProtocol {
+    private let endpointUrl = "https://api.openai.com/v1/chat/completions"
     private let modelsEndpointUrl = "https://api.openai.com/v1/models"
 
     struct Message: Codable {
@@ -60,7 +60,7 @@ class OpenAIService {
                 let openAIMessages = messages.map({ Message(role: $0.role, content: $0.content) })
                 let body = Body(model: model, messages: openAIMessages, stream: true)
 
-                guard let url = URL(string: completionsEndpointUrl) else {
+                guard let url = URL(string: endpointUrl) else {
                     continuation.finish(throwing: URLError(.badURL))
                     return
                 }

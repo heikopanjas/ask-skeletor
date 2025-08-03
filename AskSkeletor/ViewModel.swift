@@ -6,6 +6,12 @@ enum ChatRole: String, Codable {
     case assistant
 }
 
+enum Provider: String, CaseIterable {
+    case openai = "OpenAI"
+    case anthropic = "Anthropic"
+    case mistral = "Mistral"
+}
+
 struct ChatMessage: Codable {
     let id: String
     let role: ChatRole
@@ -16,6 +22,7 @@ struct ChatMessage: Codable {
 @Observable class ViewModel {
     var models: [String] = ["gpt-4.1"]
     var currentModel: String = "gpt-4.1"
+    var currentProvider: Provider = .openai
     var messages: [ChatMessage] = [ChatMessage(id: UUID().uuidString, role: .system, content: systemMessage, creationDate: Date())]
     var currentQuestion: String = ""
 
@@ -34,7 +41,17 @@ struct ChatMessage: Codable {
 
     static private let systemMessage =
     "You're a helpful assistant named Skeletor. Provide clear and thorough answers but be concise. Let's work this out in a step by step way to be sure we have the right answer."
-    private var openAIService = OpenAIService()
+
+    private var chatService: ChatServiceProtocol {
+        switch currentProvider {
+            case .openai:
+                return OpenAIService()
+            case .anthropic:
+                return AnthropicService()
+            case .mistral:
+                return MistralService()
+        }
+    }
 
     init() {
         Task {
@@ -43,7 +60,12 @@ struct ChatMessage: Codable {
     }
 
     private func loadAvailableModels() async {
-        if let fetchedModels = await openAIService.fetchModels() {
+        // Clear existing models first
+        await MainActor.run {
+            self.models = []
+        }
+
+        if let fetchedModels = await chatService.fetchModels() {
             await MainActor.run {
                 self.models = fetchedModels
                 // Set default model to first available model if current model is not in the list
@@ -64,7 +86,7 @@ struct ChatMessage: Codable {
 
         Task {
             do {
-                let stream = openAIService.sendStreamMessage(messages: messages, model: currentModel)
+                let stream = chatService.sendStreamMessage(messages: messages, model: currentModel)
                 for try await data in stream {
                     let streamResponse = Self.parseStreamData(data)
                     for newMessageResponse in streamResponse {
@@ -92,6 +114,17 @@ struct ChatMessage: Codable {
                 print("Stream error: \(error)")
             }
         }
+    }
+
+    func updateProvider(_ provider: Provider) {
+        currentProvider = provider
+        Task {
+            await loadAvailableModels()
+        }
+    }
+
+    func updateModel(_ model: String) {
+        currentModel = model
     }
 
     private static func parseStreamData(_ data: String) -> [StreamCompletionResponse] {

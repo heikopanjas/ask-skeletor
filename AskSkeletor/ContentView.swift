@@ -32,6 +32,8 @@ struct SendButtonStyle: ButtonStyle {
 
 struct ContentView: View {
     @State var viewModel = ViewModel()
+    @AppStorage("selectedProvider") private var selectedProvider: Provider = .openai
+    @AppStorage("selectedModel") private var selectedModel: String = "gpt-4.1"
 
     var body: some View {
         VStack {
@@ -119,15 +121,34 @@ struct ContentView: View {
                 Spacer()
             }
             ToolbarItem(placement: .primaryAction) {
-                Picker("Model", selection: $viewModel.currentModel) {
+                Picker("Provider", selection: $selectedProvider) {
+                    ForEach(Provider.allCases, id: \.self) { provider in
+                        Text(provider.rawValue).tag(provider)
+                    }
+                }
+                .pickerStyle(MenuPickerStyle())
+                .hyperlegible()
+                .onChange(of: selectedProvider) { _, newProvider in
+                    viewModel.updateProvider(newProvider)
+                }
+            }
+            ToolbarItem(placement: .primaryAction) {
+                Picker("Model", selection: $selectedModel) {
                     ForEach(viewModel.models, id: \.self) { model in
                         Text(model).tag(model)
                     }
                 }
                 .pickerStyle(MenuPickerStyle())
                 .hyperlegible()
+                .onChange(of: selectedModel) { _, newModel in
+                    viewModel.updateModel(newModel)
+                }
             }
         }
         .toolbarTitleDisplayMode(.inline)
+        .onAppear {
+            viewModel.updateProvider(selectedProvider)
+            viewModel.updateModel(selectedModel)
+        }
     }
 }
