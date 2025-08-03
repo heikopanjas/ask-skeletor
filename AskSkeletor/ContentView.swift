@@ -108,6 +108,26 @@ struct ContentView: View {
             Spacer()
         }
         .padding()
-        .background(Colors.greyBlue.color)
+        .navigationTitle("Ask Skeletor")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Text("Ask Skeletor")
+                    .font(.title2)
+                    .hyperlegible()
+            }
+            ToolbarItem(placement: .primaryAction) {
+                Spacer()
+            }
+            ToolbarItem(placement: .primaryAction) {
+                Picker("Model", selection: $viewModel.currentModel) {
+                    ForEach(viewModel.models, id: \.self) { model in
+                        Text(model).tag(model)
+                    }
+                }
+                .pickerStyle(MenuPickerStyle())
+                .hyperlegible()
+            }
+        }
+        .toolbarTitleDisplayMode(.inline)
     }
 }

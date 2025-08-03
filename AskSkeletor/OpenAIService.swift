@@ -2,6 +2,7 @@ import Foundation
 
 class OpenAIService {
     private let endpointUrl = "https://api.openai.com/v1/chat/completions"
+    private let modelsEndpointUrl = "https://api.openai.com/v1/models"
 
     struct Message: Codable {
         let role: ChatRole
@@ -22,9 +23,21 @@ class OpenAIService {
         let choices: [Choice]
     }
 
-    func sendMessage(messages: [ChatMessage]) async -> Response? {
+    struct Model: Codable {
+        let id: String
+        let object: String
+        let created: Int
+        let owned_by: String
+    }
+
+    struct ModelsResponse: Codable {
+        let object: String
+        let data: [Model]
+    }
+
+    func sendMessage(messages: [ChatMessage], model: String) async -> Response? {
         let openAIMessages = messages.map({ Message(role: $0.role, content: $0.content) })
-        let body = Body(model: "gpt-4.1", messages: openAIMessages, stream: false)
+        let body = Body(model: model, messages: openAIMessages, stream: false)
 
         guard let url = URL(string: endpointUrl) else { return nil }
 
@@ -44,11 +57,30 @@ class OpenAIService {
         }
     }
 
-    func sendStreamMessage(messages: [ChatMessage]) -> AsyncThrowingStream<String, Error> {
+    func fetchModels() async -> [Model]? {
+        guard let url = URL(string: modelsEndpointUrl) else { return nil }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("Bearer \(Constants.apiKey)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        do {
+            let (data, _) = try await URLSession.shared.data(for: request)
+            let response = try JSONDecoder().decode(ModelsResponse.self, from: data)
+            return response.data
+        }
+        catch {
+            print("Error fetching models: \(error)")
+            return nil
+        }
+    }
+
+    func sendStreamMessage(messages: [ChatMessage], model: String) -> AsyncThrowingStream<String, Error> {
         return AsyncThrowingStream { continuation in
             Task {
                 let openAIMessages = messages.map({ Message(role: $0.role, content: $0.content) })
-                let body = Body(model: "gpt-4.1", messages: openAIMessages, stream: true)
+                let body = Body(model: model, messages: openAIMessages, stream: true)
 
                 guard let url = URL(string: endpointUrl) else {
                     continuation.finish(throwing: URLError(.badURL))
@@ -65,7 +97,7 @@ class OpenAIService {
                     let (bytes, response) = try await URLSession.shared.bytes(for: request)
 
                     guard let httpResponse = response as? HTTPURLResponse,
-                        httpResponse.statusCode == 200
+                          httpResponse.statusCode == 200
                     else {
                         continuation.finish(throwing: URLError(.badServerResponse))
                         return
