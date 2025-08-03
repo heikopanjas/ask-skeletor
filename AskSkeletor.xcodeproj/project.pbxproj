@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4249B10F2BF67F3600E9543A /* ChatGPTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B10E2BF67F3600E9543A /* ChatGPTApp.swift */; };
+		42157D402E3FAAE800C7FD57 /* AskSkeletorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42157D3E2E3FAAE800C7FD57 /* AskSkeletorApp.swift */; };
 		4249B1112BF67F3600E9543A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B1102BF67F3600E9543A /* ContentView.swift */; };
 		4249B1132BF67F3600E9543A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4249B1122BF67F3600E9543A /* Assets.xcassets */; };
 		4249B1162BF67F3600E9543A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4249B1152BF67F3600E9543A /* Preview Assets.xcassets */; };
@@ -19,12 +19,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		4249B10B2BF67F3500E9543A /* ChatGPT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChatGPT.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4249B10E2BF67F3600E9543A /* ChatGPTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatGPTApp.swift; sourceTree = "<group>"; };
+		42157D3E2E3FAAE800C7FD57 /* AskSkeletorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskSkeletorApp.swift; sourceTree = "<group>"; };
+		42157D3F2E3FAAE800C7FD57 /* AskSkeletor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AskSkeletor.entitlements; sourceTree = "<group>"; };
+		4249B10B2BF67F3500E9543A /* AskSkeletor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AskSkeletor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4249B1102BF67F3600E9543A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		4249B1122BF67F3600E9543A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4249B1152BF67F3600E9543A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		4249B1172BF67F3600E9543A /* ChatGPT.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ChatGPT.entitlements; sourceTree = "<group>"; };
 		4249B11D2BF6807800E9543A /* ViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewModel.swift; sourceTree = "<group>"; };
 		4249B11E2BF6807800E9543A /* Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		4249B11F2BF6807800E9543A /* OpenAIService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpenAIService.swift; sourceTree = "<group>"; };
@@ -46,7 +46,7 @@
 		4249B1022BF67F3500E9543A = {
 			isa = PBXGroup;
 			children = (
-				4249B10D2BF67F3500E9543A /* ChatGPT */,
+				4249B10D2BF67F3500E9543A /* AskSkeletor */,
 				4249B10C2BF67F3500E9543A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,26 +54,26 @@
 		4249B10C2BF67F3500E9543A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				4249B10B2BF67F3500E9543A /* ChatGPT.app */,
+				4249B10B2BF67F3500E9543A /* AskSkeletor.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		4249B10D2BF67F3500E9543A /* ChatGPT */ = {
+		4249B10D2BF67F3500E9543A /* AskSkeletor */ = {
 			isa = PBXGroup;
 			children = (
+				42157D3E2E3FAAE800C7FD57 /* AskSkeletorApp.swift */,
+				42157D3F2E3FAAE800C7FD57 /* AskSkeletor.entitlements */,
 				4249B11E2BF6807800E9543A /* Constants.swift */,
 				4249B11F2BF6807800E9543A /* OpenAIService.swift */,
-				4249B10E2BF67F3600E9543A /* ChatGPTApp.swift */,
 				425C9CB02CF4991500249B12 /* Colors.swift */,
 				4249B1102BF67F3600E9543A /* ContentView.swift */,
+				42FF9C9D2E36DA24008962FF /* SettingsView.swift */,
 				4249B11D2BF6807800E9543A /* ViewModel.swift */,
 				4249B1122BF67F3600E9543A /* Assets.xcassets */,
-				4249B1172BF67F3600E9543A /* ChatGPT.entitlements */,
 				4249B1142BF67F3600E9543A /* Preview Content */,
-				42FF9C9D2E36DA24008962FF /* SettingsView.swift */,
 			);
-			path = ChatGPT;
+			path = AskSkeletor;
 			sourceTree = "<group>";
 		};
 		4249B1142BF67F3600E9543A /* Preview Content */ = {
@@ -87,9 +87,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		4249B10A2BF67F3500E9543A /* ChatGPT */ = {
+		4249B10A2BF67F3500E9543A /* AskSkeletor */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 4249B11A2BF67F3600E9543A /* Build configuration list for PBXNativeTarget "ChatGPT" */;
+			buildConfigurationList = 4249B11A2BF67F3600E9543A /* Build configuration list for PBXNativeTarget "AskSkeletor" */;
 			buildPhases = (
 				4249B1072BF67F3500E9543A /* Sources */,
 				4249B1082BF67F3500E9543A /* Frameworks */,
@@ -99,11 +99,11 @@
 			);
 			dependencies = (
 			);
-			name = ChatGPT;
+			name = AskSkeletor;
 			packageProductDependencies = (
 			);
-			productName = ChatGPT;
-			productReference = 4249B10B2BF67F3500E9543A /* ChatGPT.app */;
+			productName = AskSkeletor;
+			productReference = 4249B10B2BF67F3500E9543A /* AskSkeletor.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -121,7 +121,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 4249B1062BF67F3500E9543A /* Build configuration list for PBXProject "ChatGPT" */;
+			buildConfigurationList = 4249B1062BF67F3500E9543A /* Build configuration list for PBXProject "AskSkeletor" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -136,7 +136,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				4249B10A2BF67F3500E9543A /* ChatGPT */,
+				4249B10A2BF67F3500E9543A /* AskSkeletor */,
 			);
 		};
 /* End PBXProject section */
@@ -158,12 +158,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				42157D402E3FAAE800C7FD57 /* AskSkeletorApp.swift in Sources */,
 				42FF9C9E2E36DA25008962FF /* SettingsView.swift in Sources */,
 				4249B1112BF67F3600E9543A /* ContentView.swift in Sources */,
 				425C9CB12CF4991500249B12 /* Colors.swift in Sources */,
 				4249B1202BF6807800E9543A /* ViewModel.swift in Sources */,
 				4249B1222BF6807800E9543A /* OpenAIService.swift in Sources */,
-				4249B10F2BF67F3600E9543A /* ChatGPTApp.swift in Sources */,
 				4249B1212BF6807800E9543A /* Constants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -298,12 +298,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = ChatGPT/ChatGPT.entitlements;
+				CODE_SIGN_ENTITLEMENTS = AskSkeletor/AskSkeletor.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_ASSET_PATHS = "\"ChatGPT/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"AskSkeletor/Preview Content\"";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -312,8 +312,9 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.panjas.ChatGPT;
+				PRODUCT_BUNDLE_IDENTIFIER = com.panjas.AskSkeletor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -325,12 +326,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = ChatGPT/ChatGPT.entitlements;
+				CODE_SIGN_ENTITLEMENTS = AskSkeletor/AskSkeletor.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_ASSET_PATHS = "\"ChatGPT/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"AskSkeletor/Preview Content\"";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -339,8 +340,9 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.panjas.ChatGPT;
+				PRODUCT_BUNDLE_IDENTIFIER = com.panjas.AskSkeletor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -350,7 +352,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		4249B1062BF67F3500E9543A /* Build configuration list for PBXProject "ChatGPT" */ = {
+		4249B1062BF67F3500E9543A /* Build configuration list for PBXProject "AskSkeletor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				4249B1182BF67F3600E9543A /* Debug */,
@@ -359,7 +361,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		4249B11A2BF67F3600E9543A /* Build configuration list for PBXNativeTarget "ChatGPT" */ = {
+		4249B11A2BF67F3600E9543A /* Build configuration list for PBXNativeTarget "AskSkeletor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				4249B11B2BF67F3600E9543A /* Debug */,

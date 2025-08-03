@@ -1,10 +1,3 @@
-//
-//  SettingsView.swift
-//  ChatGPT
-//
-//  Created by Heiko Panjas on 28.07.25.
-//
-
 import SwiftUI
 
 struct SettingsView: View {

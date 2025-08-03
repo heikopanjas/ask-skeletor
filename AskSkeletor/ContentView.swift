@@ -38,12 +38,18 @@ struct ContentView: View {
             ScrollView {
                 ForEach(viewModel.messages.filter({ $0.role != .system }), id: \.id) { message in
                     HStack {
+                        if message.role == .assistant {
+                            Spacer()
+                        }
                         Text(message.content)
                             .hyperlegible()
                             .padding()
                             .foregroundColor((message.role == .user) ? .white : .black)
                             .background(message.role == .user ? .blue.opacity(0.33) : .white.opacity(0.67))
                             .cornerRadius(16)
+                        if message.role == .user {
+                            Spacer()
+                        }
                     }
                 }
             }
