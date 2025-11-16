@@ -44,6 +44,7 @@ struct ContentView: View {
                             Spacer()
                         }
                         Text(message.content)
+                            .textSelection(.enabled)
                             .hyperlegible()
                             .padding()
                             .foregroundColor((message.role == .user) ? .white : .black)

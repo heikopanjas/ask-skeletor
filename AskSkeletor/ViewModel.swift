@@ -67,7 +67,7 @@ struct ChatMessage: Codable {
 
         if let fetchedModels = await chatService.fetchModels() {
             await MainActor.run {
-                self.models = fetchedModels
+                self.models = fetchedModels.sorted()
                 // Set default model to first available model if current model is not in the list
                 if !self.models.contains(self.currentModel) && !self.models.isEmpty {
                     self.currentModel = self.models.first!
