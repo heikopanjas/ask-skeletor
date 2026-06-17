@@ -59,7 +59,7 @@ final class ViewModel {
         ].joined(separator: ", ")
 
         return """
-            \(personality_0) Provide clear and thorough answers but be concise. Let's work this out in a step by step way to be sure we have the right answer.
+            \(personality_1) Provide clear and thorough answers but be concise. Let's work this out in a step by step way to be sure we have the right answer.
             The user's first name is \(userFirstName).
             End every response with exactly one of these catchphrases: \(catchphrases).
             Precede the final catchphrase with exactly one empty line.

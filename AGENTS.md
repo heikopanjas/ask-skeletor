@@ -104,7 +104,7 @@ When initializing a session or analyzing the workspace, refer to instruction fil
 - Prefer small focused types and extensions over large view or service files. Extract reusable UI styles, parsing helpers, or provider models when behavior starts to repeat.
 - Use `ModelSelectorView.swift` for the toolbar model picker; it provides a searchable popover over `viewModel.models` instead of a menu-style `Picker`.
 - Keep the chat question input in `ChatInputField.swift` backed by an editable `NSTextView` that uses `ChatTypography.attributedString` from `MessageBubbleView.swift`; the input text and placeholder should share the same typography path as message bubbles. Cmd+Return in the input should call the same send action as the Send button.
-- Render chat messages with `MessageBubbleView.swift`; user bubbles align left, assistant bubbles align right, bubbles use 10pt vertical padding, selectable `NSTextView`-backed text should size to content up to the max bubble width, and assistant bubbles include a copy control that copies the current selection or full displayed message text.
+- Render chat messages with `MessageBubbleView.swift`; user bubbles align left, assistant bubbles align right, bubbles use 10pt vertical padding, and selectable `NSTextView`-backed text should size to content up to the max bubble width.
 - Keep the message list in `ContentView.swift` wrapped in `ScrollViewReader` and scroll to the latest visible message when new messages arrive or streamed assistant content changes.
 
 ### Build & Run
@@ -176,7 +176,8 @@ Automatically bump the project version after every code change and include it in
 - Required one empty line before the final emphasized catchphrase
 - Corrected bubble frame alignment so user messages stay left and assistant responses stay right; selectable text measurement now includes matching vertical text insets to avoid top clipping
 - Set message bubble vertical padding to 10pt and autoscroll the message list to the latest visible message during sends and streamed responses
-- Bumped marketing version to 1.4.6 for the user-facing persona behavior change
+- Removed the assistant bubble hover footer, divider, and copy icon while preserving selectable message text
+- Bumped marketing version to 1.4.7 for the user-facing persona behavior change
 
 ### 2026-06-17 (Editable bubble chat input)
 
