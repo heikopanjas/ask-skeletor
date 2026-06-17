@@ -15,8 +15,12 @@
 		4249B1132BF67F3600E9543A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4249B1122BF67F3600E9543A /* Assets.xcassets */; };
 		4249B1162BF67F3600E9543A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4249B1152BF67F3600E9543A /* Preview Assets.xcassets */; };
 		4249B1202BF6807800E9543A /* ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B11D2BF6807800E9543A /* ViewModel.swift */; };
-		4249B1212BF6807800E9543A /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B11E2BF6807800E9543A /* Constants.swift */; };
 		4249B1222BF6807800E9543A /* OpenAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249B11F2BF6807800E9543A /* OpenAIService.swift */; };
+		42A1B0012E51000100CACE44 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42A1B0002E51000100CACE44 /* KeychainStore.swift */; };
+		42A1B0032E51000200CACE44 /* ProviderAPIKeyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42A1B0022E51000200CACE44 /* ProviderAPIKeyStore.swift */; };
+		42B2C0052E52000300CACE44 /* ModelSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42B2C0042E52000300CACE44 /* ModelSelectorView.swift */; };
+		42C3D0072E53000400CACE44 /* MessageBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42C3D0062E53000400CACE44 /* MessageBubbleView.swift */; };
+		42D4E0092E54000500CACE44 /* ChatInputField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42D4E0082E54000500CACE44 /* ChatInputField.swift */; };
 		425C9CB12CF4991500249B12 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425C9CB02CF4991500249B12 /* Colors.swift */; };
 		42FF9C9E2E36DA25008962FF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42FF9C9D2E36DA24008962FF /* SettingsView.swift */; };
 /* End PBXBuildFile section */
@@ -32,9 +36,13 @@
 		4249B1122BF67F3600E9543A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4249B1152BF67F3600E9543A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		4249B11D2BF6807800E9543A /* ViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewModel.swift; sourceTree = "<group>"; };
-		4249B11E2BF6807800E9543A /* Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		4249B11F2BF6807800E9543A /* OpenAIService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpenAIService.swift; sourceTree = "<group>"; };
+		42A1B0002E51000100CACE44 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		42A1B0022E51000200CACE44 /* ProviderAPIKeyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderAPIKeyStore.swift; sourceTree = "<group>"; };
 		425C9CB02CF4991500249B12 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		42B2C0042E52000300CACE44 /* ModelSelectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelSelectorView.swift; sourceTree = "<group>"; };
+		42C3D0062E53000400CACE44 /* MessageBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubbleView.swift; sourceTree = "<group>"; };
+		42D4E0082E54000500CACE44 /* ChatInputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputField.swift; sourceTree = "<group>"; };
 		42FF9C9D2E36DA24008962FF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -71,10 +79,14 @@
 				422808512E400D6D00CACE44 /* AnthropicService.swift */,
 				42157D3E2E3FAAE800C7FD57 /* AskSkeletorApp.swift */,
 				42157D3F2E3FAAE800C7FD57 /* AskSkeletor.entitlements */,
-				4249B11E2BF6807800E9543A /* Constants.swift */,
+				42A1B0002E51000100CACE44 /* KeychainStore.swift */,
 				4249B11F2BF6807800E9543A /* OpenAIService.swift */,
+				42A1B0022E51000200CACE44 /* ProviderAPIKeyStore.swift */,
 				425C9CB02CF4991500249B12 /* Colors.swift */,
 				4249B1102BF67F3600E9543A /* ContentView.swift */,
+				42B2C0042E52000300CACE44 /* ModelSelectorView.swift */,
+				42C3D0062E53000400CACE44 /* MessageBubbleView.swift */,
+				42D4E0082E54000500CACE44 /* ChatInputField.swift */,
 				4228084F2E400D5900CACE44 /* MistralService.swift */,
 				42FF9C9D2E36DA24008962FF /* SettingsView.swift */,
 				4249B11D2BF6807800E9543A /* ViewModel.swift */,
@@ -176,7 +188,11 @@
 				422808502E400D5900CACE44 /* MistralService.swift in Sources */,
 				4249B1202BF6807800E9543A /* ViewModel.swift in Sources */,
 				4249B1222BF6807800E9543A /* OpenAIService.swift in Sources */,
-				4249B1212BF6807800E9543A /* Constants.swift in Sources */,
+				42A1B0012E51000100CACE44 /* KeychainStore.swift in Sources */,
+				42A1B0032E51000200CACE44 /* ProviderAPIKeyStore.swift in Sources */,
+				42B2C0052E52000300CACE44 /* ModelSelectorView.swift in Sources */,
+				42C3D0072E53000400CACE44 /* MessageBubbleView.swift in Sources */,
+				42D4E0092E54000500CACE44 /* ChatInputField.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -332,11 +348,14 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.4.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.panjas.AskSkeletor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -365,11 +384,14 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.4.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.panjas.AskSkeletor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};

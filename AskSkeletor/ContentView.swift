@@ -34,67 +34,60 @@ struct ContentView: View {
     @State var viewModel = ViewModel()
     @AppStorage("selectedProvider") private var selectedProvider: Provider = .openai
     @AppStorage("selectedModel") private var selectedModel: String = "gpt-4.1"
+    @FocusState private var isQuestionEditorFocused: Bool
 
     var body: some View {
         VStack {
-            ScrollView {
-                ForEach(viewModel.messages.filter({ $0.role != .system }), id: \.id) { message in
-                    HStack {
-                        if message.role == .assistant {
-                            Spacer()
-                        }
-                        Text(message.content)
-                            .textSelection(.enabled)
-                            .hyperlegible()
-                            .padding()
-                            .foregroundColor((message.role == .user) ? .white : .black)
-                            .background(message.role == .user ? .blue.opacity(0.33) : .white.opacity(0.67))
-                            .cornerRadius(16)
-                        if message.role == .user {
-                            Spacer()
+            ScrollViewReader { scrollProxy in
+                ScrollView {
+                    ForEach(visibleMessages, id: \.id) { message in
+                        HStack {
+                            if message.role == .assistant {
+                                Spacer()
+                            }
+                            MessageBubbleView(role: message.role, content: message.content)
+                                .frame(maxWidth: 560, alignment: message.role == .user ? .leading : .trailing)
+                                .id(message.id)
+                            if message.role == .user {
+                                Spacer()
+                            }
                         }
                     }
+                }
+                .onAppear {
+                    scrollToLatestMessage(using: scrollProxy, animated: false)
+                }
+                .onChange(of: latestMessageID) { _, _ in
+                    scrollToLatestMessage(using: scrollProxy)
+                }
+                .onChange(of: latestMessageContent) { _, _ in
+                    scrollToLatestMessage(using: scrollProxy, animated: false)
                 }
             }
             HStack {
                 Spacer()
-                ZStack(alignment: .topLeading) {
-                    TextEditor(text: $viewModel.currentQuestion)
-                        .hyperlegible()
-                        .foregroundColor(.black)
-                        .opacity(0.67)
-                        .background(
-                            RoundedRectangle(cornerRadius: 16)
-                                .fill(Color.white)
-                        )
-                        .padding(.horizontal, 4)
-                        .padding(.vertical, 8)
-                        .onSubmit {
-                            viewModel.sendMessage()
-                        }
-                        .onKeyPress(action: { key in
-                            guard key.modifiers.contains(.command) && (key.key == .return) else {
-                                return .ignored
-                            }
-                            viewModel.sendMessage()
-                            return .handled
-                        })
-                    if viewModel.currentQuestion.isEmpty {
-                        Text("Say something...")
-                            .hyperlegible()
-                            .foregroundColor(.gray)
-                            .opacity(0.67)
-                            .background(
-                                RoundedRectangle(cornerRadius: 16)
-                                    .fill(Color.white)
-                            )
-                            .padding(.horizontal, 4)
-                            .padding(.vertical, 8)
-                    }
+                ZStack(alignment: .leading) {
+                    ChatInputField(
+                        text: $viewModel.currentQuestion,
+                        isFocused: $isQuestionEditorFocused,
+                        onCommandReturn: sendMessageAndRefocus
+                    )
+                    .padding(.horizontal, 12)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .opacity(0.67)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16)
+                            .fill(Color.white)
+                    )
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    isQuestionEditorFocused = true
                 }
                 Spacer()
                 Button {
-                    viewModel.sendMessage()
+                    sendMessageAndRefocus()
                 } label: {
                     Text("Send")
                 }
@@ -108,6 +101,10 @@ struct ContentView: View {
                 RoundedRectangle(cornerRadius: 16)
                     .fill(Color.white)
             )
+            .contentShape(Rectangle())
+            .onTapGesture {
+                isQuestionEditorFocused = true
+            }
             Spacer()
         }
         .padding()
@@ -131,25 +128,63 @@ struct ContentView: View {
                 .hyperlegible()
                 .onChange(of: selectedProvider) { _, newProvider in
                     viewModel.updateProvider(newProvider)
+                    selectedModel = viewModel.currentModel
                 }
             }
             ToolbarItem(placement: .primaryAction) {
-                Picker("Model", selection: $selectedModel) {
-                    ForEach(viewModel.models, id: \.self) { model in
-                        Text(model).tag(model)
+                ModelSelectorView(models: viewModel.models, selectedModel: $selectedModel)
+                    .onChange(of: selectedModel) { _, newModel in
+                        viewModel.updateModel(newModel)
                     }
-                }
-                .pickerStyle(MenuPickerStyle())
-                .hyperlegible()
-                .onChange(of: selectedModel) { _, newModel in
-                    viewModel.updateModel(newModel)
-                }
             }
         }
         .toolbarTitleDisplayMode(.inline)
         .onAppear {
+            isQuestionEditorFocused = true
+        }
+        .task(id: selectedProvider) {
             viewModel.updateProvider(selectedProvider)
             viewModel.updateModel(selectedModel)
+            await viewModel.loadAvailableModels()
+            selectedModel = viewModel.currentModel
         }
+        .onReceive(NotificationCenter.default.publisher(for: ProviderAPIKeyStore.keysDidChangeNotification)) { _ in
+            Task {
+                await viewModel.loadAvailableModels()
+                selectedModel = viewModel.currentModel
+            }
+        }
+    }
+
+    private var visibleMessages: [ChatMessage] {
+        return viewModel.messages.filter { $0.role != .system }
+    }
+
+    private var latestMessageID: String? {
+        return visibleMessages.last?.id
+    }
+
+    private var latestMessageContent: String {
+        return visibleMessages.last?.content ?? ""
+    }
+
+    private func scrollToLatestMessage(using scrollProxy: ScrollViewProxy, animated: Bool = true) {
+        guard let latestMessageID else {
+            return
+        }
+
+        if animated == true {
+            withAnimation(.easeOut(duration: 0.2)) {
+                scrollProxy.scrollTo(latestMessageID, anchor: .bottom)
+            }
+            return
+        }
+
+        scrollProxy.scrollTo(latestMessageID, anchor: .bottom)
+    }
+
+    private func sendMessageAndRefocus() {
+        viewModel.sendMessage()
+        isQuestionEditorFocused = true
     }
 }

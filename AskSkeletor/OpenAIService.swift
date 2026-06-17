@@ -1,64 +1,67 @@
 import Foundation
 
-class OpenAIService: ChatServiceProtocol {
+nonisolated private struct OpenAIMessage: Codable, Sendable {
+    let role: ChatRole
+    let content: String
+}
+
+nonisolated private struct OpenAIRequestBody: Encodable, Sendable {
+    let model: String
+    let messages: [OpenAIMessage]
+    let stream: Bool
+}
+
+nonisolated private struct OpenAIModel: Codable, Sendable {
+    let id: String
+    let object: String
+    let created: Int
+    let owned_by: String
+}
+
+nonisolated private struct OpenAIModelsResponse: Codable, Sendable {
+    let object: String
+    let data: [OpenAIModel]
+}
+
+nonisolated private struct OpenAIStreamDelta: Decodable, Sendable {
+    let content: String?
+}
+
+nonisolated private struct OpenAIStreamChoice: Decodable, Sendable {
+    let delta: OpenAIStreamDelta
+}
+
+nonisolated private struct OpenAIStreamResponse: Decodable, Sendable {
+    let choices: [OpenAIStreamChoice]
+}
+
+nonisolated struct OpenAIService: ChatServiceProtocol, Sendable {
     private let endpointUrl = "https://api.openai.com/v1/chat/completions"
     private let modelsEndpointUrl = "https://api.openai.com/v1/models"
 
-    struct Message: Codable {
-        let role: ChatRole
-        let content: String
-    }
-
-    struct Body: Encodable {
-        let model: String
-        let messages: [Message]
-        let stream: Bool
-    }
-
-    struct Choice: Decodable {
-        let message: Message
-    }
-
-    struct Response: Decodable {
-        let choices: [Choice]
-    }
-
-    struct Model: Codable {
-        let id: String
-        let object: String
-        let created: Int
-        let owned_by: String
-    }
-
-    struct ModelsResponse: Codable {
-        let object: String
-        let data: [Model]
-    }
-
-    func fetchModels() async -> [String]? {
-        guard let url = URL(string: modelsEndpointUrl) else { return nil }
+    nonisolated func fetchModels() async throws -> [String] {
+        let apiKey = try ProviderAPIKeyStore.requiredAPIKey(for: .openai)
+        guard let url = URL(string: modelsEndpointUrl) else {
+            throw URLError(.badURL)
+        }
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.setValue("Bearer \(Constants.apiKey)", forHTTPHeaderField: "Authorization")
+        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
-        do {
-            let (data, _) = try await URLSession.shared.data(for: request)
-            let response = try JSONDecoder().decode(ModelsResponse.self, from: data)
-            return response.data.map { $0.id }
-        }
-        catch {
-            print("Error fetching models: \(error)")
-            return nil
-        }
+        let (data, _) = try await URLSession.shared.data(for: request)
+        let response = try JSONDecoder().decode(OpenAIModelsResponse.self, from: data)
+        return response.data.map { $0.id }
     }
 
-    func sendStreamMessage(messages: [ChatMessage], model: String) -> AsyncThrowingStream<String, Error> {
-        return AsyncThrowingStream { continuation in
-            Task {
-                let openAIMessages = messages.map({ Message(role: $0.role, content: $0.content) })
-                let body = Body(model: model, messages: openAIMessages, stream: true)
+    nonisolated func sendStreamMessage(messages: [ChatMessage], model: String) -> AsyncThrowingStream<String, Error> {
+        let (stream, continuation) = AsyncThrowingStream<String, Error>.makeStream()
+        let task = Task {
+            do {
+                let apiKey = try ProviderAPIKeyStore.requiredAPIKey(for: .openai)
+                let openAIMessages = messages.map({ OpenAIMessage(role: $0.role, content: $0.content) })
+                let body = OpenAIRequestBody(model: model, messages: openAIMessages, stream: true)
 
                 guard let url = URL(string: endpointUrl) else {
                     continuation.finish(throwing: URLError(.badURL))
@@ -67,34 +70,45 @@ class OpenAIService: ChatServiceProtocol {
 
                 var request = URLRequest(url: url)
                 request.httpMethod = "POST"
-                request.setValue("Bearer \(Constants.apiKey)", forHTTPHeaderField: "Authorization")
+                request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
                 request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+                request.httpBody = try JSONEncoder().encode(body)
 
-                do {
-                    request.httpBody = try JSONEncoder().encode(body)
-                    let (bytes, response) = try await URLSession.shared.bytes(for: request)
+                let (bytes, response) = try await URLSession.shared.bytes(for: request)
 
-                    guard let httpResponse = response as? HTTPURLResponse,
-                          httpResponse.statusCode == 200
+                guard let httpResponse = response as? HTTPURLResponse,
+                    httpResponse.statusCode == 200
+                else {
+                    continuation.finish(throwing: URLError(.badServerResponse))
+                    return
+                }
+
+                let jsonDecoder = JSONDecoder()
+                for try await line in bytes.lines where line.hasPrefix("data: ") {
+                    try Task.checkCancellation()
+                    let payload = String(line.dropFirst(6))
+                    if payload.trimmingCharacters(in: .whitespacesAndNewlines) == "[DONE]" {
+                        break
+                    }
+                    guard let jsonData = payload.data(using: .utf8),
+                        let streamResponse = try? jsonDecoder.decode(OpenAIStreamResponse.self, from: jsonData),
+                        let content = streamResponse.choices.first?.delta.content,
+                        content.isEmpty == false
                     else {
-                        continuation.finish(throwing: URLError(.badServerResponse))
-                        return
+                        continue
                     }
-
-                    for try await line in bytes.lines where line.hasPrefix("data: ") {
-                        let data = String(line.dropFirst(6))
-                        if data.trimmingCharacters(in: .whitespacesAndNewlines) == "[DONE]" {
-                            break
-                        }
-                        continuation.yield(data)
-                    }
-
-                    continuation.finish()
+                    continuation.yield(content)
                 }
-                catch {
-                    continuation.finish(throwing: error)
-                }
+
+                continuation.finish()
+            }
+            catch {
+                continuation.finish(throwing: error)
             }
         }
+        continuation.onTermination = { @Sendable _ in
+            task.cancel()
+        }
+        return stream
     }
 }
